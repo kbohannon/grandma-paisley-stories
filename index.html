@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#D9A13B" id="theme-color-meta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Story Studio">
+  <title>Grandma &amp; Paisley's Story Studio</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Soft ambient twilight stars backdrop (visible in Bedtime Twilight mode) -->
+  <div class="twilight-sky" aria-hidden="true"></div>
+
+  <!-- Main Interactive App Shell (hidden during printing) -->
+  <div class="app-shell no-print">
+    <!-- Top Bar -->
+    <header class="site-header">
+      <div class="header-top-row">
+        <a class="back-hub-link" href="https://kbohannon.github.io/gold-dust-and-sage/" rel="noopener">
+          <span aria-hidden="true">←</span> Back to Gold Dust &amp; Sage
+        </a>
+
+        <div class="header-utilities">
+          <button type="button" class="pill-btn twilight-toggle" id="btn-twilight-toggle" aria-pressed="false" title="Switch between sunlit parchment and cozy bedtime twilight">
+            <span class="lamp-icon" aria-hidden="true">🌙</span>
+            <span class="lamp-label">Twilight Lamp</span>
+          </button>
+          <button type="button" class="pill-btn sync-trigger" id="btn-open-sync" title="Cloud Sync and Keepsake Backups">
+            <span class="sync-dot" id="sync-status-dot" aria-hidden="true"></span>
+            <span id="sync-status-text">Cloud Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="brand-banner">
+        <div class="brand-emblem" aria-hidden="true">
+          <img src="./icon.svg" alt="" width="56" height="56">
+        </div>
+        <div class="brand-copy">
+          <p class="brand-eyebrow">For Grandma Krista &amp; Paisley Jane</p>
+          <h1>Grandma &amp; Paisley’s Story Studio</h1>
+          <p class="brand-tagline">Co-create illustrated bedtime tales, treasure real adventures, and print keepsake picture books.</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="studio-nav" aria-label="Story Studio Sections">
+        <button type="button" class="nav-tab is-active" data-view="create" id="tab-create" aria-controls="view-create" aria-selected="true">
+          <span class="nav-icon" aria-hidden="true">✨</span>
+          <span>Create a Story</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="shelf" id="tab-shelf" aria-controls="view-shelf" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span>Keepsake Shelf</span>
+          <span class="nav-count" id="nav-story-count">1</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="journal" id="tab-journal" aria-controls="view-journal" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">🌻</span>
+          <span>Adventure Journal</span>
+          <span class="nav-count" id="nav-adventure-count">3</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="studio-main">
+      <!-- ================= VIEW 1: CO-CREATE STORY WIZARD ================= -->
+      <section class="studio-view is-active" id="view-create" aria-labelledby="create-heading">
+        <div class="section-intro">
+          <div>
+            <p class="handwritten-note">Tap the pictures together to weave tonight’s story…</p>
+            <h2 id="create-heading">Co-Create a Bedtime Picture Book</h2>
+          </div>
+          <button type="button" class="ghost-btn" id="btn-surprise-me" title="Pick a playful random combination">
+            🎲 Surprise Us!
+          </button>
+        </div>
+
+        <!-- Banner shown when pre-filled from Adventure Journal -->
+        <div class="memory-prefill-banner hidden" id="memory-prefill-banner" role="status">
+          <div class="prefill-copy">
+            <span class="prefill-badge">✨ Inspired by Your Memory</span>
+            <p id="memory-prefill-text"></p>
+          </div>
+          <button type="button" class="text-btn" id="btn-clear-prefill">Clear</button>
+        </div>
+
+        <!-- Step 1: Companion -->
+        <div class="wizard-card">
+          <div class="wizard-step-header">
+            <span class="step-pill">1</span>
+            <div>
+              <h3>Who is joining Paisley Jane tonight?</h3>
+              <p>Pick a magical storybook companion.</p>
+            </div>
+          </div>
+          <div class="choice-grid choice-grid-5" id="grid-companion" role="radiogroup" aria-label="Choose a companion"></div>
+        </div>
+
+        <!-- Step 2: Magical World -->
+        <div class="wizard-card">
+          <div class="wizard-step-header">
+            <span class="step-pill">2</span>
+            <div>
+              <h3>Where will our adventure unfold?</h3>
+              <p>Choose a cozy place to explore.</p>
+            </div>
+          </div>
+          <div class="choice-grid choice-grid-3" id="grid-world" role="radiogroup" aria-label="Choose a magical world"></div>
+        </div>
+
+        <!-- Step 3: Magic Keepsake -->
+        <div class="wizard-card">
+          <div class="wizard-step-header">
+            <span class="step-pill">3</span>
+            <div>
+              <h3>What magic keepsake shall we tuck in our pocket?</h3>
+              <p>Every great picture book needs a sparkling treasure.</p>
+            </div>
+          </div>
+          <div class="choice-grid choice-grid-4" id="grid-keepsake" role="radiogroup" aria-label="Choose a magic keepsake"></div>
+        </div>
+
+        <!-- Step 4: Heart Lesson / Mood -->
+        <div class="wizard-card">
+          <div class="wizard-step-header">
+            <span class="step-pill">4</span>
+            <div>
+              <h3>What kind of heart shall guide tonight’s tale?</h3>
+              <p>Pick the bedtime feeling and gentle lesson.</p>
+            </div>
+          </div>
+          <div class="choice-grid choice-grid-4" id="grid-lesson" role="radiogroup" aria-label="Choose a heart lesson"></div>
+        </div>
+
+        <!-- Step 5: Optional Personal Touches -->
+        <div class="wizard-card wizard-card-accent">
+          <div class="wizard-step-header">
+            <span class="step-pill">5</span>
+            <div>
+              <h3>Sprinkle in Paisley’s own ideas <span class="optional-tag">(Optional)</span></h3>
+              <p>Add a real detail from today or a silly custom title — we’ll weave it right into the pages!</p>
+            </div>
+          </div>
+
+          <div class="custom-inputs-grid">
+            <div class="field-group">
+              <label for="input-custom-detail">Special Moment or Silly Detail</label>
+              <input
+                type="text"
+                id="input-custom-detail"
+                maxlength="120"
+                placeholder="e.g. baking cinnamon rolls, riding the giant dinosaur slide, finding a pink shell"
+              >
+              <div class="sparkle-chips" id="detail-suggestions" aria-label="Quick detail ideas">
+                <button type="button" class="chip-btn" data-detail="baking warm cinnamon rolls">🥐 baking cinnamon rolls</button>
+                <button type="button" class="chip-btn" data-detail="riding the giant dinosaur slide">🦕 giant dinosaur slide</button>
+                <button type="button" class="chip-btn" data-detail="collecting pearly pink seashells">🐚 pink seashells</button>
+                <button type="button" class="chip-btn" data-detail="whispering giggles under a quilt fort">🏕️ quilt fort giggles</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="input-custom-title">Custom Story Title Override</label>
+              <input
+                type="text"
+                id="input-custom-title"
+                maxlength="90"
+                placeholder="Leave blank for an automatic storybook title"
+              >
+              <p class="field-hint" id="preview-auto-title">Suggested title: <em>Paisley Jane &amp; The Secret Library Treehouse</em></p>
+            </div>
+          </div>
+
+          <!-- Live Recipe Summary & Generate CTA -->
+          <div class="wizard-footer">
+            <div class="story-recipe" id="story-recipe-summary" aria-live="polite"></div>
+            <button type="button" class="primary-btn primary-btn-lg" id="btn-create-story">
+              <span aria-hidden="true">📖</span>
+              <span>Weave Our 6-Page Storybook</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: OUR KEEPSAKE SHELF ================= -->
+      <section class="studio-view" id="view-shelf" aria-labelledby="shelf-heading">
+        <div class="section-intro">
+          <div>
+            <p class="handwritten-note">Every tale we’ve imagined together, bound with love…</p>
+            <h2 id="shelf-heading">Our Keepsake Shelf</h2>
+          </div>
+          <button type="button" class="primary-btn" id="btn-shelf-new-story">
+            ✨ Write a New Book
+          </button>
+        </div>
+
+        <div class="bookshelf-cabinet" id="bookshelf-container">
+          <!-- Populated dynamically with illustrated picture book covers -->
+        </div>
+      </section>
+
+      <!-- ================= VIEW 3: INTERACTIVE STORY READER ================= -->
+      <section class="studio-view" id="view-reader" aria-labelledby="reader-book-title">
+        <div class="reader-topbar">
+          <button type="button" class="ghost-btn" id="btn-reader-back">
+            ← Back to Shelf
+          </button>
+
+          <div class="reader-actions">
+            <button type="button" class="pill-btn" id="btn-reader-edit" aria-pressed="false">
+              ✏️ Edit Story
+            </button>
+            <button type="button" class="pill-btn" id="btn-reader-twilight" aria-pressed="false">
+              🌙 Twilight
+            </button>
+            <button type="button" class="primary-btn" id="btn-print-book">
+              🖨️ Print / Save Keepsake Book
+            </button>
+          </div>
+        </div>
+
+        <!-- Book Header & Read Aloud Studio Bar -->
+        <div class="reader-book-banner">
+          <div class="reader-title-block">
+            <p class="reader-dedication" id="reader-dedication">Written with love by Grandma Krista &amp; Paisley Jane</p>
+            <h2 id="reader-book-title">Story Title</h2>
+            <div class="reader-meta-tags" id="reader-meta-tags"></div>
+          </div>
+
+          <!-- Read Aloud Controls -->
+          <div class="read-aloud-bar" aria-label="Read Aloud Controls">
+            <button type="button" class="read-aloud-btn" id="btn-read-aloud">
+              <span id="read-aloud-icon" aria-hidden="true">🔊</span>
+              <span id="read-aloud-label">Read Aloud</span>
+            </button>
+            <button type="button" class="icon-pill-btn hidden" id="btn-read-stop" title="Stop Reading">
+              ⏹ Stop
+            </button>
+            <label class="speed-control" title="Reading speed">
+              <span>Pace</span>
+              <select id="select-speech-rate" aria-label="Read aloud speed">
+                <option value="0.82">Cozy Slow</option>
+                <option value="0.93" selected>Storytime</option>
+                <option value="1.05">Lively</option>
+              </select>
+            </label>
+            <label class="auto-turn-toggle" title="Automatically turn to the next page while reading">
+              <input type="checkbox" id="chk-auto-turn" checked>
+              <span>Auto-turn</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Inline Edit Title & Dedication Drawer (visible only in Edit Mode) -->
+        <div class="reader-edit-banner hidden" id="reader-edit-banner">
+          <div class="edit-banner-fields">
+            <div class="field-group">
+              <label for="edit-story-title">Book Title</label>
+              <input type="text" id="edit-story-title" maxlength="95">
+            </div>
+            <div class="field-group">
+              <label for="edit-story-dedication">Dedication Line</label>
+              <input type="text" id="edit-story-dedication" maxlength="120">
+            </div>
+          </div>
+          <div class="edit-banner-actions">
+            <button type="button" class="ghost-btn" id="btn-add-funny-line">✨ Add a Funny Line</button>
+            <button type="button" class="primary-btn" id="btn-save-story-edits">💾 Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Open Picture-Book Spread -->
+        <article class="storybook-spread" id="storybook-spread">
+          <div class="spread-illustration-pane">
+            <div class="illustration-frame" id="reader-illustration"></div>
+            <p class="illustration-caption" id="reader-beat-label">Page 1 · Once Upon a Wonder</p>
+          </div>
+
+          <div class="spread-text-pane">
+            <div class="page-header-row">
+              <span class="page-number-badge" id="reader-page-badge">Page 1 of 6</span>
+              <span class="reading-pulse hidden" id="reading-pulse">✨ Reading aloud…</span>
+            </div>
+
+            <!-- Read Mode Prose -->
+            <div class="story-prose" id="reader-prose"></div>
+
+            <!-- Edit Mode Textarea -->
+            <div class="story-editor hidden" id="reader-editor">
+              <label for="edit-page-text" class="sr-only">Edit text for this page</label>
+              <textarea id="edit-page-text" rows="8" placeholder="Write or tweak this page together…"></textarea>
+              <label for="edit-page-whisper" class="whisper-edit-label">Grandma’s Read-Aloud Question / Whisper (optional)</label>
+              <input type="text" id="edit-page-whisper" maxlength="140" placeholder="e.g. Ask Paisley what sound the owls make!">
+            </div>
+
+            <!-- Grandma's Gentle Read-Aloud Whisper -->
+            <aside class="grandma-whisper" id="reader-whisper">
+              <span class="whisper-icon" aria-hidden="true">💛</span>
+              <p id="reader-whisper-text"></p>
+            </aside>
+
+            <!-- Big Touch-Friendly Page Turn Controls -->
+            <div class="page-turn-controls">
+              <button type="button" class="turn-btn" id="btn-prev-page">
+                <span aria-hidden="true">←</span> Previous
+              </button>
+
+              <div class="page-dots" id="reader-page-dots" role="tablist" aria-label="Story pages"></div>
+
+              <button type="button" class="turn-btn turn-btn-next" id="btn-next-page">
+                Next <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="reader-footer-tools">
+          <button type="button" class="text-btn" id="btn-remix-story">🪄 Remix in Story Studio</button>
+          <button type="button" class="text-btn text-btn-danger" id="btn-delete-current-story">🗑️ Remove Book</button>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 4: ADVENTURE JOURNAL ================= -->
+      <section class="studio-view" id="view-journal" aria-labelledby="journal-heading">
+        <div class="section-intro">
+          <div>
+            <p class="handwritten-note">Real-life giggles, museum mornings, and cookie crumbs…</p>
+            <h2 id="journal-heading">Grandma &amp; Paisley’s Adventure Journal</h2>
+          </div>
+          <button type="button" class="primary-btn" id="btn-new-adventure">
+            🌻 Log a New Adventure
+          </button>
+        </div>
+
+        <div class="journal-grid" id="journal-grid">
+          <!-- Populated dynamically with adventure memory cards -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made with warm tea, picture-book magic, and love for <strong>Krista Bohannon &amp; Paisley Jane</strong>.</p>
+      <p class="footer-sub">Works offline on iPad, iPhone &amp; Mac · Saved privately on your device with optional Cloud Sync.</p>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT ADVENTURE ================= -->
+  <div class="modal-backdrop hidden" id="modal-adventure" role="dialog" aria-modal="true" aria-labelledby="modal-adventure-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <p class="handwritten-note">Scrapbook Keepsake</p>
+          <h3 id="modal-adventure-title">Log an Adventure Together</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-adventure" aria-label="Close">✕</button>
+      </div>
+
+      <form id="form-adventure" class="modal-body">
+        <input type="hidden" id="adv-id">
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="adv-title">Adventure Title *</label>
+            <input type="text" id="adv-title" required maxlength="90" placeholder="e.g. Rainy Afternoon Library Treasure Hunt">
+          </div>
+          <div class="field-group">
+            <label for="adv-date">Date</label>
+            <input type="date" id="adv-date">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="adv-place">Place *</label>
+            <input type="text" id="adv-place" required maxlength="90" placeholder="e.g. Children's Museum, Grandma's Kitchen, Gulf Shores">
+          </div>
+          <div class="field-group">
+            <label for="adv-sticker">Mood Sticker</label>
+            <select id="adv-sticker">
+              <option value="🌟 Pure Magic">🌟 Pure Magic</option>
+              <option value="🦕 Big Discovery">🦕 Big Discovery</option>
+              <option value="🍪 Sweet &amp; Cozy">🍪 Sweet &amp; Cozy</option>
+              <option value="📚 Bookworm Joy">📚 Bookworm Joy</option>
+              <option value="🦒 Animal Friends">🦒 Animal Friends</option>
+              <option value="🌊 Sunny Giggles">🌊 Sunny Giggles</option>
+              <option value="💛 Snuggle Time">💛 Snuggle Time</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="adv-memory">Favorite Quote or Memory *</label>
+          <textarea id="adv-memory" rows="4" required maxlength="600" placeholder="What made Paisley laugh? What sweet thing did she say?"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="adv-photo">Optional Keepsake Photo <span class="optional-tag">(resized automatically for fast offline saving)</span></label>
+          <div class="photo-upload-row">
+            <input type="file" id="adv-photo" accept="image/*">
+            <button type="button" class="text-btn text-btn-danger hidden" id="btn-remove-photo">Remove Photo</button>
+          </div>
+          <div class="photo-preview-box hidden" id="adv-photo-preview-box">
+            <img id="adv-photo-preview" alt="Adventure keepsake preview">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn" data-close-modal="modal-adventure">Cancel</button>
+          <button type="submit" class="primary-btn">🌻 Save Adventure</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CLOUD SYNC & BACKUP ================= -->
+  <div class="modal-backdrop hidden" id="modal-sync" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="handwritten-note">iPad · iPhone · Mac</p>
+          <h3 id="modal-sync-title">Cloud Sync &amp; Keepsake Backup</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-sync" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Signed Out View -->
+        <div id="sync-signed-out">
+          <p class="sync-intro">
+            Everything works 100% offline on this device. Sign in with your <strong>Paisley &amp; Page</strong> email and password to sync stories and adventures across Grandma’s iPad, iPhone, and Mac.
+          </p>
+          <form id="form-supabase-login" class="sync-form">
+            <div class="field-group">
+              <label for="sync-email">Email</label>
+              <input type="email" id="sync-email" required autocomplete="email" placeholder="krista@example.com">
+            </div>
+            <div class="field-group">
+              <label for="sync-password">Password</label>
+              <input type="password" id="sync-password" required autocomplete="current-password" placeholder="Your Paisley &amp; Page password">
+            </div>
+            <p class="sync-message hidden" id="sync-auth-message" role="status"></p>
+            <button type="submit" class="primary-btn primary-btn-full" id="btn-sync-signin">
+              ☁️ Sign In &amp; Sync Library
+            </button>
+          </form>
+        </div>
+
+        <!-- Signed In View -->
+        <div id="sync-signed-in" class="hidden">
+          <div class="sync-account-card">
+            <div class="sync-account-info">
+              <span class="sync-badge-live">Connected</span>
+              <p class="sync-user-email" id="sync-user-email"></p>
+              <p class="sync-last-time" id="sync-last-time">Not synced yet this session</p>
+            </div>
+            <div class="sync-account-actions">
+              <button type="button" class="primary-btn" id="btn-sync-now">🔄 Sync Now</button>
+              <button type="button" class="ghost-btn" id="btn-sync-signout">Sign Out</button>
+            </div>
+          </div>
+          <p class="sync-message hidden" id="sync-live-message" role="status"></p>
+        </div>
+
+        <hr class="soft-divider">
+
+        <!-- Local Backup / Restore JSON -->
+        <div class="backup-section">
+          <h4>Offline Keepsake Backup (JSON)</h4>
+          <p class="backup-desc">Save a copy of every story and adventure to your Files app, or restore from an earlier backup.</p>
+          <div class="backup-actions">
+            <button type="button" class="ghost-btn" id="btn-export-json">⬇️ Download Backup (.json)</button>
+            <label class="ghost-btn file-btn-label">
+              ⬆️ Restore Backup (.json)
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Dedicated Printable Keepsake Storybook (Visible only when Printing / Saving PDF) -->
+  <section id="print-book" class="print-only" aria-hidden="true"></section>
+
+  <!-- App Scripts -->
+  <script src="./illustrations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
