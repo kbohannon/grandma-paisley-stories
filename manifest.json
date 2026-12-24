@@ -1,0 +1,19 @@
+{
+  "name": "Grandma & Paisley's Story Studio",
+  "short_name": "Story Studio",
+  "description": "A cozy bedtime storybook creator, adventure journal, and printable keepsake library for Grandma Krista & Paisley Jane.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF5EC",
+  "theme_color": "#D9A13B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
