@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Grandma and Paisley's Story Studio icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF5EC"/>
+      <stop offset="55%" stop-color="#F3E5CE"/>
+      <stop offset="100%" stop-color="#EBD3B0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D9A13B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2C86B"/>
+      <stop offset="100%" stop-color="#C88A24"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6F977C"/>
+      <stop offset="100%" stop-color="#4A6D55"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D87D7D"/>
+      <stop offset="100%" stop-color="#B75757"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="200" r="195" fill="url(#glow)"/>
+
+  <!-- Inner stitched border -->
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#D9A13B" stroke-width="4" stroke-dasharray="10 10" opacity="0.45"/>
+
+  <!-- Crescent moon -->
+  <path d="M294 94c-34 8-58 40-54 76 4 38 38 66 76 62 12-1 23-5 32-12-12 24-36 42-65 45-46 5-88-29-93-75-5-46 29-88 75-93 10-1 20 0 29 3z" fill="url(#gold)"/>
+
+  <!-- Twinkling stars -->
+  <path d="M148 134l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="#D9A13B"/>
+  <path d="M366 138l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#C76B6B"/>
+  <circle cx="176" cy="208" r="6" fill="#5F856B" opacity="0.8"/>
+  <circle cx="348" cy="218" r="5" fill="#D9A13B" opacity="0.85"/>
+
+  <!-- Open storybook -->
+  <g transform="translate(0 18)">
+    <!-- Book cover base -->
+    <path d="M84 344c0-10 8-18 18-18h308c10 0 18 8 18 18v26c0 10-8 18-18 18H102c-10 0-18-8-18-18v-26z" fill="url(#cover)"/>
+    <!-- Left page -->
+    <path d="M104 264c42-14 108-12 152 16v84c-44-24-110-26-152-14V264z" fill="#FFFDF8" stroke="#E5D5BC" stroke-width="4"/>
+    <!-- Right page -->
+    <path d="M408 264c-42-14-108-12-152 16v84c44-24 110-26 152-14V264z" fill="#FFFDF8" stroke="#E5D5BC" stroke-width="4"/>
+    <!-- Page detail lines -->
+    <path d="M132 292c28-6 66-4 94 9M132 316c28-6 66-4 94 9" stroke="#D9C5A5" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M380 292c-28-6-66-4-94 9M380 316c-28-6-66-4-94 9" stroke="#D9C5A5" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Center spine -->
+    <line x1="256" y1="278" x2="256" y2="366" stroke="#D9A13B" stroke-width="5" stroke-linecap="round"/>
+    <!-- Berry bookmark ribbon -->
+    <path d="M242 354h28v62l-14-13-14 13z" fill="url(#ribbon)"/>
+    <!-- Little heart on page -->
+    <path d="M332 286c0-8 10-12 16-5 6-7 16-3 16 5 0 9-16 19-16 19s-16-10-16-19z" fill="#C76B6B" opacity="0.85"/>
+  </g>
+</svg>
